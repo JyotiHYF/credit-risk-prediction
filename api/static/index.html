@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Credit Risk Prediction: Clear and Fair</title>
+    <style>
+      :root {
+        --bg: #eef2f5;
+        --card: #fff;
+        --ink: #14213d;
+        --muted: #5b6b7f;
+        --line: #d5dee6;
+        --accent: #0f5c73;
+        --low: #2f7d5b;
+        --mid: #b7791f;
+        --high: #b23a3a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.5 system-ui,
+          -apple-system,
+          "Segoe UI",
+          sans-serif;
+      }
+      .wrap {
+        max-width: 960px;
+        margin: 0 auto;
+        padding: 28px 18px 48px;
+      }
+      h1 {
+        font:
+          600 clamp(26px, 4vw, 38px)/1.15 Georgia,
+          serif;
+        margin: 0 0 6px;
+      }
+      .lead {
+        color: var(--muted);
+        margin: 0 0 20px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 760px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      form,
+      .result {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        padding: 18px;
+      }
+      label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        margin: 12px 0 4px;
+      }
+      input,
+      select {
+        width: 100%;
+        font: inherit;
+        padding: 8px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--bg);
+        color: var(--ink);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      details {
+        margin-top: 14px;
+      }
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+        color: var(--accent);
+      }
+      button {
+        margin-top: 16px;
+        font: inherit;
+        font-weight: 600;
+        background: var(--accent);
+        color: #fff;
+        border: 0;
+        border-radius: 4px;
+        padding: 10px 18px;
+        cursor: pointer;
+      }
+      .pct {
+        font:
+          600 60px/1 Georgia,
+          serif;
+      }
+      .band {
+        font-weight: 600;
+        font-size: 18px;
+        margin-left: 10px;
+      }
+      .why {
+        display: flex;
+        justify-content: space-between;
+        border-top: 1px solid var(--line);
+        padding: 7px 0;
+        font-size: 15px;
+      }
+      .up {
+        color: var(--high);
+      }
+      .down {
+        color: var(--low);
+      }
+      .note {
+        font-size: 13px;
+        color: var(--muted);
+        margin-top: 16px;
+      }
+      .err {
+        color: var(--high);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>Credit Risk Prediction: Clear and Fair</h1>
+      <p class="lead">
+        Enter what a bank knows on the application day. You get a default risk
+        and the main reasons.
+      </p>
+      <div class="grid">
+        <form id="f">
+          <div class="row">
+            <div>
+              <label for="loan_amnt">Loan amount (USD)</label
+              ><input
+                id="loan_amnt"
+                type="number"
+                min="500"
+                value="15000"
+                required
+              />
+            </div>
+            <div>
+              <label for="term">Term</label
+              ><select id="term">
+                <option value="36">36 months</option>
+                <option value="60">60 months</option>
+              </select>
+            </div>
+          </div>
+          <label for="annual_inc">Yearly income (USD)</label
+          ><input
+            id="annual_inc"
+            type="number"
+            min="1000"
+            value="55000"
+            required
+          />
+          <div class="row">
+            <div>
+              <label for="home_ownership">Home</label
+              ><select id="home_ownership">
+                <option>RENT</option>
+                <option>MORTGAGE</option>
+                <option>OWN</option>
+              </select>
+            </div>
+            <div>
+              <label for="verification_status">Income verified?</label
+              ><select id="verification_status">
+                <option>Not Verified</option>
+                <option>Verified</option>
+                <option>Source Verified</option>
+              </select>
+            </div>
+          </div>
+          <label for="purpose">Purpose</label
+          ><select id="purpose">
+            <option value="debt_consolidation">Debt consolidation</option>
+            <option value="credit_card">Credit card</option>
+            <option value="home_improvement">Home improvement</option>
+            <option value="car">Car</option>
+            <option value="small_business">Small business</option>
+            <option value="other">Other</option>
+          </select>
+          <details>
+            <summary>More details (optional)</summary>
+            <div class="row">
+              <div>
+                <label for="fico">Credit score (FICO)</label
+                ><input id="fico" type="number" />
+              </div>
+              <div>
+                <label for="dti">Debt-to-income (%)</label
+                ><input id="dti" type="number" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="emp_length">Years in job (0 to 10)</label
+                ><input id="emp_length" type="number" />
+              </div>
+              <div>
+                <label for="credit_history_years">Credit history (years)</label
+                ><input id="credit_history_years" type="number" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="revol_util">Revolving use (%)</label
+                ><input id="revol_util" type="number" />
+              </div>
+              <div>
+                <label for="revol_bal">Revolving balance</label
+                ><input id="revol_bal" type="number" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="open_acc">Open accounts</label
+                ><input id="open_acc" type="number" />
+              </div>
+              <div>
+                <label for="total_acc">Total accounts</label
+                ><input id="total_acc" type="number" />
+              </div>
+            </div>
+            <div class="row">
+              <div>
+                <label for="delinq_2yrs">Late payments (2 yrs)</label
+                ><input id="delinq_2yrs" type="number" />
+              </div>
+              <div>
+                <label for="inq_last_6mths">Enquiries (6 months)</label
+                ><input id="inq_last_6mths" type="number" />
+              </div>
+            </div>
+            <label for="pub_rec">Public records</label
+            ><input id="pub_rec" type="number" />
+          </details>
+          <button type="submit">Check risk</button>
+        </form>
+        <section class="result" id="out" aria-live="polite">
+          <p class="lead">Your result will appear here.</p>
+        </section>
+      </div>
+      <p class="note">
+        Educational project built on historical LendingClub loans (US, 2012 to
+        2015). Not for real lending decisions. A person should make the final
+        decision.
+      </p>
+    </div>
+    <script>
+      const NUM = [
+        "loan_amnt",
+        "annual_inc",
+        "fico",
+        "dti",
+        "emp_length",
+        "credit_history_years",
+        "revol_util",
+        "revol_bal",
+        "open_acc",
+        "total_acc",
+        "delinq_2yrs",
+        "inq_last_6mths",
+        "pub_rec",
+      ];
+      const TXT = ["home_ownership", "verification_status", "purpose"];
+      const out = document.getElementById("out");
+      document.getElementById("f").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const body = { term: +term.value };
+        NUM.forEach((k) => {
+          const v = document.getElementById(k).value;
+          if (v !== "") body[k] = +v;
+        });
+        TXT.forEach((k) => (body[k] = document.getElementById(k).value));
+        out.textContent = "Calculating...";
+        try {
+          const r = await fetch("/predict", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          if (!r.ok) throw new Error("Server error " + r.status);
+          show(await r.json());
+        } catch (err) {
+          out.innerHTML = "";
+          const p = document.createElement("p");
+          p.className = "err";
+          p.textContent = "Could not get a result: " + err.message;
+          out.appendChild(p);
+        }
+      });
+      function show(d) {
+        out.innerHTML = "";
+        const col = d.band.startsWith("Lower")
+          ? "var(--low)"
+          : d.band.startsWith("Medium")
+            ? "var(--mid)"
+            : "var(--high)";
+        const top = document.createElement("div");
+        top.innerHTML = '<span class="pct"></span><span class="band"></span>';
+        top.querySelector(".pct").textContent =
+          Math.round(d.probability * 100) + "%";
+        const b = top.querySelector(".band");
+        b.textContent = d.band;
+        b.style.color = col;
+        out.appendChild(top);
+        const h = document.createElement("h3");
+        h.textContent = "Main reasons";
+        out.appendChild(h);
+        d.reasons.forEach((x) => {
+          const row = document.createElement("div");
+          row.className = "why";
+          const a = document.createElement("span");
+          a.textContent = x.factor;
+          const c = document.createElement("span");
+          c.className = x.effect === "raises" ? "up" : "down";
+          c.textContent = x.effect === "raises" ? "raises risk" : "lowers risk";
+          row.append(a, c);
+          out.appendChild(row);
+        });
+      }
+    </script>
+  </body>
+</html>
