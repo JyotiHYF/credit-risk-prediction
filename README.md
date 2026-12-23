@@ -2,7 +2,7 @@
 
 A team project for the ReDI AI course.
 
-![Web page showing a loan default risk and the main reasons](docs/Screenshot.png)
+![Web page showing a loan default risk and the main reasons](docs/screenshot.png)
 
 ## What is this project?
 
