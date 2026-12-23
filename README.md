@@ -2,6 +2,8 @@
 
 A team project for the ReDI AI course.
 
+![Web page showing a loan default risk and the main reasons](docs/Screenshot.png)
+
 ## What is this project?
 
 When someone applies for a loan, a bank needs to assess the risk of whether the borrower will repay it. In this project, we use historical LendingClub loan data to develop a machine learning system that predicts the likelihood of loan default.
@@ -16,11 +18,15 @@ Our goal is to build an end-to-end credit risk prediction solution that:
 
 This is an educational project and is not intended for real-world lending decisions.
 
+## Demo
+
+The web page takes the details a bank knows on the application day (loan amount, term, income, home, purpose and optional details). It shows the estimated chance of default, a risk label and the main reasons that pushed the risk up or down.
+
 ## Our Goals
 
 1. **Prediction:** Predict whether a loan will be fully repaid or charged off.
 2. **Data quality:** Use information available at loan application time and prevent data leakage.
-3. **Model comparison:** Compare Logistic Regression, Random Forest and XGBoost.
+3. **Model comparison:** Compare Logistic Regression, Random Forest, XGBoost and a Neural Network.
 4. **Evaluation:** Measure performance using precision, recall, ROC-AUC, PR-AUC and confusion matrices.
 5. **Explainability:** Use SHAP to understand the factors influencing predictions.
 6. **Fairness:** Evaluate model outcomes across relevant groups and discuss potential bias and limitations.
@@ -48,35 +54,29 @@ Note: this is US data from past years. It is used here for learning, and the sam
 
 ## Project structure
 
+```
 credit-risk-project/
-│
 ├── data/
-│ ├── archive/
-│ └── processed/
-│
+│   ├── archive/
+│   └── processed/
 ├── notebooks/
-│ ├── 01_data.ipynb
-│ ├── 02_models.ipynb
-│ └── 03_explain.ipynb
-│
 ├── src/
-│ └── prepare_data.py
-│
-├── models/
-│
+│   └── prepare_data.py
 ├── api/
-│ └── main.py
-│
-├── webpage/
-│
-├── requirements.txt
+│   ├── main.py            (FastAPI prediction endpoint)
+│   ├── requirements.txt
+│   └── static/
+│       └── index.html     (web page)
+├── docs/
+│   └── screenshot.png
 ├── .gitignore
 └── README.md
+```
 
 ## How to run
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/credit-risk-prediction.git
+git clone https://github.com/JyotiHYF/credit-risk-prediction.git
 cd credit-risk-prediction
 python3 -m venv .venv
 source .venv/bin/activate
@@ -84,6 +84,23 @@ pip install pandas numpy scikit-learn matplotlib seaborn jupyter
 ```
 
 Then download the data (see above) and open the notebooks in order.
+
+## Run the web page
+
+1. Run the notebook up to its last cell. It saves the trained model to `api/model.pkl` (this file is not stored in the repository).
+2. Install the tools for the API:
+
+```bash
+pip install -r api/requirements.txt
+```
+
+3. Start the API:
+
+```bash
+uvicorn main:app --app-dir api --reload
+```
+
+4. Open http://127.0.0.1:8000 in your browser and click **Check risk**.
 
 ## How We Work Together
 
@@ -114,7 +131,7 @@ Then download the data (see above) and open the notebooks in order.
 - [ ] Data preparation
 - [ ] Models and evaluation
 - [ ] Explanations and fairness
-- [ ] Web page
+- [x] Web page
 - [ ] Final presentation
 
 ## Limitations
